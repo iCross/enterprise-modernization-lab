@@ -55,7 +55,7 @@ See [architecture](docs/architecture.md) and [modernization strategy](docs/moder
 If you want to run the pre-built non-root container directly from GitHub Container Registry without local build tools:
 
 ```bash
-podman run -d -p 8080:8080 --name policy-api ghcr.io/icross/enterprise-modernization-lab/policy-api:latest
+podman run -d -p 8080:8080 --name policy-api ghcr.io/icross/enterprise-modernization-lab:latest
 ```
 
 ### Option B: Build and run from source

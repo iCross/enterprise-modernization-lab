@@ -1,0 +1,28 @@
+---
+- name: Validate policy API container host prerequisites
+  hosts: container_hosts
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Validate supported operating system
+      ansible.builtin.assert:
+        that:
+          - ansible_facts["system"] == "Linux"
+          - ansible_facts["os_family"] in ["Debian", "RedHat"]
+        fail_msg: This automation supports Debian-family and Red Hat-family Linux hosts only.
+
+    - name: Check Podman version
+      ansible.builtin.command: podman --version
+      register: podman_version
+      changed_when: false
+
+    - name: Check deployment directory
+      ansible.builtin.stat:
+        path: /opt/policy-api
+      register: deployment_directory
+
+    - name: Confirm host preparation results
+      ansible.builtin.assert:
+        that:
+          - podman_version.rc == 0
+          - deployment_directory.stat.isdir | default(false)

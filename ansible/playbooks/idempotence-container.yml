@@ -1,0 +1,9 @@
+---
+# CI-only harness for a disposable Debian-family container. Production inventory uses
+# prepare-container-host.yml and privilege escalation instead.
+- name: Exercise Podman host role in a disposable container
+  hosts: all
+  become: false
+  gather_facts: true
+  roles:
+    - podman_host

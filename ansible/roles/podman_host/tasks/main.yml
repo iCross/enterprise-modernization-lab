@@ -1,0 +1,58 @@
+---
+- name: Validate supported operating system
+  ansible.builtin.assert:
+    that:
+      - ansible_facts["system"] == "Linux"
+      - ansible_facts["os_family"] in ["Debian", "RedHat"]
+    fail_msg: This role supports Debian-family and Red Hat-family Linux hosts only.
+
+- name: Install Podman host prerequisites
+  ansible.builtin.package:
+    name:
+      - podman
+      - slirp4netns
+    state: present
+
+- name: Create deployment group
+  ansible.builtin.group:
+    name: "{{ podman_host_deployment_group }}"
+    system: true
+    state: present
+
+- name: Create non-login deployment user
+  ansible.builtin.user:
+    name: "{{ podman_host_deployment_user }}"
+    group: "{{ podman_host_deployment_group }}"
+    system: true
+    create_home: true
+    shell: /usr/sbin/nologin
+    state: present
+
+- name: Create policy API deployment directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ podman_host_deployment_user }}"
+    group: "{{ podman_host_deployment_group }}"
+    mode: "0750"
+  loop: "{{ podman_host_deployment_directories }}"
+
+- name: Create containers registry configuration directory
+  ansible.builtin.file:
+    path: /etc/containers/registries.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Configure qualified container registries
+  ansible.builtin.template:
+    src: modernization-registries.conf.j2
+    dest: /etc/containers/registries.conf.d/modernization.conf
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Verify Podman is executable
+  ansible.builtin.command: podman --version
+  changed_when: false

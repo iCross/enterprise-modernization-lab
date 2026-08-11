@@ -1,0 +1,7 @@
+---
+- name: Prepare Linux host for policy API containers
+  hosts: container_hosts
+  become: true
+  gather_facts: true
+  roles:
+    - podman_host

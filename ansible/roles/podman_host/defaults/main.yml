@@ -1,0 +1,10 @@
+---
+podman_host_deployment_user: policy-api
+podman_host_deployment_group: policy-api
+podman_host_deployment_directories:
+  - /opt/policy-api
+  - /opt/policy-api/config
+  - /opt/policy-api/data
+podman_host_unqualified_search_registries:
+  - docker.io
+  - quay.io

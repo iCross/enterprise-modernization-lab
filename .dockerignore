@@ -1,0 +1,15 @@
+.git
+.gitignore
+.dockerignore
+.agent
+.idea
+.vscode
+*.iml
+target/
+**/target/
+*.log
+.env
+trivy-results.*
+dependency-check-report.*
+kubernetes/secret.yaml
+kubernetes/**/secret.env

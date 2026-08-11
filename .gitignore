@@ -1,0 +1,12 @@
+.DS_Store
+.idea/
+.vscode/
+*.iml
+target/
+**/target/
+.env
+*.log
+dependency-check-report.*
+trivy-results.*
+kubernetes/secret.yaml
+kubernetes/**/secret.env

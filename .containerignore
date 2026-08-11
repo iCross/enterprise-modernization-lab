@@ -1,0 +1,11 @@
+.git
+.github
+.agent
+.idea
+.vscode
+**/target
+*.log
+.env
+docs
+kubernetes
+ansible
